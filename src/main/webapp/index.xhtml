@@ -1,0 +1,61 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	  xmlns:h="http://java.sun.com/jsf/html"
+	  xmlns:f="http://java.sun.com/jsf/core"
+	  xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+	<link rel="stylesheet" href="estilo.css" type="text/css" />
+	<title><h:outputText value="Jogo da Forca" /></title>
+	<script type="text/javascript" src="js/jquery-1.3.1.min.js"></script>
+	
+	<script type="text/javascript">
+    // speed in milliseconds
+	var scrollSpeed = 20;
+	
+	// set the default position
+	var current = 0;
+
+	// set the direction
+	var direction = 'h';
+
+	function bgscroll(){
+
+    	// 1 pixel row at a time
+	    current -= 1;
+   
+	    // move the background with backgrond-position css properties
+	    $('.roll').css("backgroundPosition", (direction == 'h') ? current+"px 0" : "0 " + current+"px");
+   
+	}
+
+	//Calls the scrolling function repeatedly
+	 setInterval("bgscroll()", scrollSpeed);	
+	
+	</script>
+</h:head>
+
+<h:body id="index" class="roll">
+	<!-- h: tags html -->
+	<!-- f: tags  jsf-->
+	<!-- ui: tags faceletes para criar e popular templates -->
+	<div>		
+		<h:form id="logo">
+			<p:commandLink action="#{jogoForcaBean.init}" ajax="false">
+				<h:graphicImage url="img/apresentacao.png"/>
+			</p:commandLink>
+			<br />
+			<p:commandLink action="#{jogoForcaBean.init}" ajax="false">
+				<p id="btentrar" align="center"></p>
+			</p:commandLink>
+			
+			<p:commandLink action="sobre" ajax="false">
+				<p id="btsobre" align="center"></p>
+			</p:commandLink>
+		</h:form>
+	</div>
+	All Rights Reserved
+</h:body>	  
+</html>

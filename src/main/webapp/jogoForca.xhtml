@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html   xmlns="http://www.w3.org/1999/xhtml"
+		xmlns:p="http://primefaces.org/ui"
+		xmlns:h="http://java.sun.com/jsf/html"
+		xmlns:f="http://java.sun.com/jsf/core"
+		xmlns:c="http://java.sun.com/jsp/jstl/core">
+<h:head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link rel="stylesheet" type="text/css" href="estilo.css"/>
+<title>Jogo da Forca</title>
+</h:head>
+<h:body id="bodyPaginaJogo">
+	<div id="principal">
+		<div id="divbtsair">
+			<h:form>
+				<p:commandLink action="index" ajax="false" immediate="true">
+					<p id="btsair"></p>
+				</p:commandLink>
+			</h:form>
+		</div>		
+		<div id="jogo" >
+			<div id="imagemForca">
+			<h:form id="formIMG" >
+				<p:graphicImage alt="Forca" value="#{jogoForcaBean.jogo.img}" id="img"/>
+			</h:form>
+			</div>
+				
+			<div id="jogoForca">
+				<h:form>
+					<p:graphicImage url="img/nomedojogo.png"/>
+					<p:commandLink action="#{jogoForcaBean.init}" ajax="false" immediate="true">
+						<p id="btstart"></p>
+					</p:commandLink>
+				</h:form>
+				<h:form id="palpiteForm">		
+					<h1><c:forEach var="letra" items="#{jogoForcaBean.jogo.palavraExibidaJogo}">
+						<h:outputText value="#{letra} " styleClass="palavraJogo"/>
+					</c:forEach></h1>
+					
+					<p:messages autoUpdate="true"  />
+					
+					<h:panelGroup>					
+						<p:outputLabel for="palpiteInput" value="Digite uma letra:"/>
+						<p:focus>	
+							<p:inputText id="palpiteInput" required="true" binding="#{jogoForcaBean.palpiteInput}"
+							value="#{jogoForcaBean.jogo.palpite}" validatorMessage="Entre com uma letra." 
+							requiredMessage="Campo obrigatório."/>
+						</p:focus>
+					</h:panelGroup>
+					&nbsp;&nbsp;&nbsp;&nbsp;
+					
+					<p:commandButton action="#{jogoForcaBean.jogada}" value="Chutar" update="palpiteForm :formIMG:img"
+					binding="#{jogoForcaBean.palpiteButton}" />
+					
+					<br />
+					
+					<h:outputText value="#{jogoForcaBean.jogo.letrasUsadas}"/>
+					
+					<h3>A palavra era: <h:outputText value="#{jogoForcaBean.jogo.palavraSorteada}" binding="#{jogoForcaBean.palavraDoJogo}" 
+					rendered="false"/></h3>
+				</h:form>
+			</div>
+		</div>
+		<div id="botton">
+			<h:form id="formMenuJogo">
+				<div>
+					<div class="opcaomenu">
+						<p:commandLink action="#{jogoForcaBean.setaMeme}" update=":formIMG:img :palpiteForm">
+							<p:graphicImage url="./img/meme.png" class="opcaomenu"/>
+						</p:commandLink>
+					</div>
+					
+					<div class="opcaomenu">
+						<p:commandLink action="#{jogoForcaBean.setaDilma}" update=":formIMG:img :palpiteForm">
+							<p:graphicImage url="./img/dilma.png" class="opcaomenu"/>
+						</p:commandLink>
+					</div>
+					
+					<div class="opcaomenu">
+						<p:commandLink action="#{jogoForcaBean.setaLula}" update=":formIMG:img :palpiteForm">
+							<p:graphicImage url="./img/lula.png" class="opcaomenu"/>
+						</p:commandLink>		
+					</div>
+				
+					<div class="opcaomenu">
+						<p:commandLink action="#{jogoForcaBean.setaDirceu}" update=":formIMG:img :palpiteForm">
+							<p:graphicImage url="./img/dirceu.png" class="opcaomenu"/>
+						</p:commandLink>
+					</div>
+					
+					<div class="opcaomenu">
+						<p:commandLink action="#{jogoForcaBean.setaBibier}" update=":formIMG:img :palpiteForm">
+							<p:graphicImage url="./img/bibier.png" class="opcaomenu"/>
+						</p:commandLink>		
+					</div>
+					
+					<div class="opcaomenu">
+						<p:commandLink action="#{jogoForcaBean.setaJean}" update=":formIMG:img :palpiteForm" >
+							<p:graphicImage url="./img/jean.png" class="opcaomenu"/>
+						</p:commandLink>		
+					</div>
+				</div>
+			</h:form>
+		</div>
+		
+	</div>
+</h:body>
+</html>
